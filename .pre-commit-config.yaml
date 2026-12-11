@@ -5,11 +5,28 @@ repos:
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
+        exclude: ^coverage_state\.json$
       - id: check-yaml
       - id: check-toml
       - id: check-json
       - id: check-merge-conflict
       - id: debug-statements
+
+  - repo: local
+    hooks:
+      - id: fix-docstrings
+        name: Fix docstring line length
+        entry: python tools/fix_docstring_line_length.py
+        language: python
+        types: [python]
+        pass_filenames: true
+      - id: pytest
+        name: Run pytest
+        entry: bash -c "poetry run pytest --cov-report=json:coverage_state.json && git add coverage_state.json"
+        language: system
+        types: [python]
+        pass_filenames: false
+        always_run: true
 
   # 🔹 Ruff → very fast linter and formatter (replaces Black + flake8 + isort)
   - repo: https://github.com/astral-sh/ruff-pre-commit

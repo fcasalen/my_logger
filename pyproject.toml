@@ -18,7 +18,8 @@ requires-python = ">=3.11, <4.0"
 dynamic = ["version", "dependencies"]
 
 [project.scripts]
-my-logger = "my_logger.cli:main"
+my_logger_db = "my_logger.db.cli:main"
+my_logger_log = "my_logger.logger.cli:main"
 
 [tool.poetry]
 packages = [{include = "my_logger", from = "src"}]
@@ -31,6 +32,7 @@ format = "{base}"
 
 [tool.poetry.dependencies]
 loguru = "^0.7.3"
+pydantic = "^2.13.4"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.2"
@@ -40,9 +42,13 @@ pre-commit = "^4.5.1"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing"
 
 [tool.coverage.run]
 source = ["src"]
+
+[tool.coverage.json]
+pretty_print = true
 
 [tool.ruff.lint]
 select = ["I", "F", "E", "W", "C", "N"]
